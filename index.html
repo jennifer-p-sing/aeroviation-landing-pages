@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aeroviation RPC Landing Page Drafts — Review Switcher</title>
+<title>Aeroviation Landing Page Drafts — Review Switcher</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,6 +255,29 @@
       padding: 6px 11px;
     }
   }
+  /* Keep all three draft choices usable on smaller screens. */
+  .market-short { display: none; }
+  .market-toggle { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+  .market-btn { flex-shrink: 0; }
+  .controls { flex-shrink: 0; }
+  @media (max-width: 1250px) {
+    .brand-label { display: none; }
+  }
+  @media (max-width: 1000px) {
+    .market-full { display: none; }
+    .market-short { display: inline; }
+    .market-btn { padding: 6px 10px; }
+    .market-btn .badge-tag { display: none; }
+  }
+  @media (max-width: 820px) {
+    .controls { display: none; }
+    .market-toggle { justify-content: flex-start; }
+  }
+  @media (max-width: 380px) {
+    .market-btn { font-size: 11px; padding: 6px 8px; }
+    .review-bar { padding: 0 6px; }
+    .market-toggle { gap: 2px; }
+  }
 </style>
 </head>
 <body>
@@ -262,15 +285,18 @@
 <header class="review-bar" role="region" aria-label="Landing page draft switcher">
   <div class="brand-label">
     <span class="brand-dot" aria-hidden="true"></span>
-    <span>AEROVIATION RPC DRAFTS</span>
+    <span>AEROVIATION DRAFTS</span>
   </div>
 
   <nav class="market-toggle" aria-label="Target market selection">
     <button type="button" class="market-btn active" data-market="parents" aria-pressed="true">
-      Parents &amp; Teens <span class="badge-tag">15+</span>
+      <span class="market-full">Parents &amp; Teens</span><span class="market-short">RPC Parents</span> <span class="badge-tag">15+</span>
     </button>
     <button type="button" class="market-btn" data-market="professionals" aria-pressed="false">
-      Working Professionals <span class="badge-tag">Part-Time</span>
+      <span class="market-full">Working Professionals</span><span class="market-short">RPC Professionals</span> <span class="badge-tag">Part-Time</span>
+    </button>
+    <button type="button" class="market-btn" data-market="jap-yap" aria-pressed="false">
+      JAP &amp; YAP <span class="badge-tag">7–17</span>
     </button>
   </nav>
 
@@ -311,6 +337,10 @@
       professionals: {
         file: "./aeroviation-rpc-working-professional-landing-page.html",
         label: "Working Professionals — Aeroviation RPC Draft"
+      },
+      "jap-yap": {
+        file: "./aeroviation-jap-yap.html",
+        label: "Junior Aviator Program (JAP) & Young Aviator Program (YAP) — Aeroviation Draft"
       }
     };
 
@@ -364,7 +394,7 @@
       document.body.classList.remove("bar-hidden");
     });
 
-    // Support direct hash links (#parents or #professionals)
+    // Support direct hash links (#parents, #professionals or #jap-yap)
     const initialHash = window.location.hash.replace("#", "").toLowerCase();
     if (DRAFTS[initialHash]) {
       selectMarket(initialHash, false);
